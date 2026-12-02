@@ -1,0 +1,6 @@
+# local database and the store's real data stay out of the repository (risk R10)
+data/*.db
+data/*.xlsx
+__pycache__/
+.pytest_cache/
+.DS_Store
