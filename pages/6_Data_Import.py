@@ -20,7 +20,10 @@ if file and st.button("Import"):
     st.subheader("Reconciliation")
     st.write(f"Rows in: **{report['rows_in']}** = imported **{report['imported']}** "
              f"+ already existing **{report['skipped_existing']}** + rejected **{len(report['rejected'])}**")
-    st.success("Balanced ✔") if report["balanced"] else st.error("Not balanced – check the rejected rows")
+    if report["balanced"]:
+        st.success("Balanced ✔")
+    else:
+        st.error("Not balanced – check the rejected rows")
     if report["rejected"]:
         st.table(report["rejected"])
     if place:
