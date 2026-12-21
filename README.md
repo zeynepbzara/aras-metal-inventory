@@ -1,36 +1,131 @@
-# Aras Metal Inventory & Order Management System (MVP)
+# Aras Metal Inventory & Order Management System
 
-Term project for **SEN4100 – Software Project Management**.
-A small web application for the Aras Metal store (Eminönü, Istanbul) to replace the Excel stock list:
-product catalog, stock in/out with no negative stock, 36-shelf mapping, low-stock alerts and a dashboard.
+## 1. Project Overview
 
-**Team:** Kerem Akkaya (PM & Backend) · Sena Nur Güder (Frontend & UI/UX) · Zeynep Buse Zara (Systems Analyst & QA)
+The Aras Metal Inventory & Order Management System is a web-based application developed as part of the SEN4100 – Software Project Management term project.
 
-## Run on your computer (Anaconda)
+The main purpose of this project is to replace the store's Excel-based inventory tracking process with a centralized system that improves stock visibility, product management, and inventory control.
+
+The system is designed for Aras Metal, located in Eminönü, Istanbul.
+
+## 2. Main Features
+
+- Product catalog and inventory tracking.
+- Stock-in and stock-out operations.
+- Stock validation to prevent negative inventory.
+- Shelf mapping across 36 storage shelves.
+- Low-stock alerts.
+- Inventory dashboard.
+- Excel-based product data import.
+
+## 3. Team Members and Responsibilities
+
+| Team Member | Responsibility |
+|---|---|
+| Kerem Akkaya | Project Management & Backend Development |
+| Sena Nur Güder | Frontend Development & UI/UX |
+| Zeynep Buse Zara | Systems Analysis & Quality Assurance |
+
+## 4. Technologies Used
+
+- Python
+- Streamlit
+- SQLite
+- Pandas
+- Pytest
+- Git and GitHub
+
+## 5. Repository Structure
+
+| Directory / File | Description |
+|---|---|
+| `app.py` | Main application entry point |
+| `inventory/` | Core business logic |
+| `pages/` | Application interface pages |
+| `tests/` | Automated test cases |
+| `docs/` | Project documentation |
+| `requirements.txt` | Python dependencies |
+| `.gitignore` | Files excluded from version control |
+
+## 6. Installation and Setup
+
+### Prerequisites
+
+- Python
+- pip
+- Git
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/zeynepbzara/aras-metal-inventory.git
+cd aras-metal-inventory
+```
+
+### Install Dependencies
+
 ```bash
 pip install -r requirements.txt
+```
+
+### Run the Application
+
+```bash
 streamlit run app.py
 ```
-The app opens at http://localhost:8501. First sign-in: `admin` / `aras2026`.
-Then open **Data Import** and upload the store's Excel file.
 
-## Run the tests
+The application is normally available at:
+
+`http://localhost:8501`
+
+## 7. Testing and Quality Assurance
+
+Automated tests are maintained in the `tests/` directory.
+
+Run the test suite using:
+
 ```bash
 python -m pytest -q
 ```
 
-## Branching model (Git Flow, simplified)
-- `main` – released versions only (tags `v0.1`, `v1.0`)
-- `develop` – integration branch; every feature is merged here by pull request
-- `feature/<board-item>` – one branch per GitHub Projects board item
-- Every pull request is reviewed by another team member before merge.
+Testing focuses on the system's main acceptance criteria and core inventory operations.
 
-## Structure
-| Folder | Content |
-|---|---|
-| `inventory/` | business logic (database, auth, catalog, stock, shelves, alerts, import) |
-| `pages/` | Streamlit pages, one per board item |
-| `tests/` | automated tests for acceptance criteria AC-1 … AC-7 |
-| `docs/` | requirements, database design, user guide |
+## 8. Version Control and Collaboration
 
-Real store data is **not** stored in this repository (`data/` is ignored).
+The project follows a simplified Git Flow branching strategy.
+
+- `main`: Released versions.
+- `develop`: Integration branch.
+- `feature/<board-item>`: Individual feature development branches.
+
+Pull Requests are used to review and integrate changes. Team members review contributions before merging.
+
+## 9. Data Management
+
+The application supports importing inventory information from Excel files.
+
+The original dataset contained 900 order records and 172 unique products. Following data cleaning, all 172 unique products were successfully imported with zero rejected product records.
+
+Real store data is not stored in this repository.
+
+## 10. Project Documentation
+
+Additional project documentation is maintained in the `docs/` directory.
+
+This includes requirements, database design, and user guidance.
+
+## 11. Release History
+
+The project includes the following releases:
+
+- v0.1
+- v1.0
+- v1.0.1
+
+Refer to the GitHub Releases section for release details and version history.
+
+## 12. Project Scope
+
+This project represents a Minimum Viable Product (MVP) developed for the Aras Metal inventory management process.
+
+The system focuses on product tracking, stock operations, shelf organization, and inventory visibility.
