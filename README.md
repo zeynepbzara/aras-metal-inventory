@@ -129,3 +129,15 @@ Refer to the GitHub Releases section for release details and version history.
 This project represents a Minimum Viable Product (MVP) developed for the Aras Metal inventory management process.
 
 The system focuses on product tracking, stock operations, shelf organization, and inventory visibility.
+
+
+## 13. Definition of Done (DoD)
+
+A task is considered complete when all of the following conditions are met:
+
+- The requirements and acceptance criteria are satisfied.
+- The implementation is completed.
+- Relevant automated tests pass successfully.
+- The code is reviewed and approved through a Pull Request.
+- The changes are merged into the appropriate branch.
+- Relevant documentation is updated.
