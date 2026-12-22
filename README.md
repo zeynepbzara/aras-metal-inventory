@@ -118,9 +118,9 @@ This includes requirements, database design, and user guidance.
 
 The project includes the following releases:
 
-- v0.1
-- v1.0
-- v1.0.1
+- v0.1.0-alpha – Sprint 2 (pre-release; originally tagged v0.1)
+- v1.0.0 – Sprint 3 / final MVP (originally tagged v1.0)
+- v1.0.1 – fix of defect D-1
 
 Refer to the GitHub Releases section for release details and version history.
 
@@ -135,9 +135,23 @@ The system focuses on product tracking, stock operations, shelf organization, an
 
 A task is considered complete when all of the following conditions are met:
 
-- The requirements and acceptance criteria are satisfied.
-- The implementation is completed.
-- Relevant automated tests pass successfully.
-- The code is reviewed and approved through a Pull Request.
-- The changes are merged into the appropriate branch.
-- Relevant documentation is updated.
+1. The change belongs to a backlog item with a WBS code and a GitHub issue; the pull request names the issue.
+2. It enters `develop` only through a pull request approved by another member (four-eyes rule, enforced by branch protection).
+3. All automated tests pass; every new business rule has tests below, at and above its limit.
+4. Statement coverage of the `inventory/` package is at least 70% (`pytest --cov=inventory`; currently 83%).
+5. No store data (`.xlsx`, `.db`) and no secrets are committed.
+6. Branch name and commit message follow the conventions in this README.
+  
+7. The acceptance criterion is shown on the running application.
+   
+## 14. Setup and Run
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements-lock.txt
+pytest --cov=inventory
+streamlit run app.py
+```
+
+`requirements-lock.txt` pins the exact version of every dependency, so every evaluator gets the same environment. On first start, sign in as `admin` and import the store's Excel file on the Data Import page.
